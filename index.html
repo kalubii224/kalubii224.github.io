@@ -222,12 +222,31 @@ h1 span {
       gap: 20px;
       margin-top: 35px;
     }
-    .item {
-      background: var(--white);
-      padding: 28px;
-      border-radius: 6px;
-      border: 1px solid rgba(31,42,68,.08);
-    }
+.item {
+  background: var(--white);
+  padding: 28px;
+  border-radius: 6px;
+  border: 1px solid rgba(31,42,68,.08);
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease,
+              border-color 0.3s ease;
+}
+
+.item:hover {
+  transform: translateY(-6px);
+  border-color: rgba(36, 107, 253, 0.4);
+  box-shadow: 0 14px 30px rgba(36, 107, 253, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    transition: none;
+  }
+
+  .item:hover {
+    transform: none;
+  }
+}
     .item .number {
       color: var(--terracotta);
       font-size: 13px;
