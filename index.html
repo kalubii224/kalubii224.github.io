@@ -425,20 +425,6 @@
   </div>
 </section>
 
-<script>
-  const folders = document.querySelectorAll('.project-folder');
-
-  folders.forEach(folder => {
-    folder.addEventListener('toggle', () => {
-      if (folder.open) {
-        folders.forEach(other => {
-          if (other !== folder) other.open = false;
-        });
-      }
-    });
-  });
-</script>
-
 
 
 
