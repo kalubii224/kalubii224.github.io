@@ -139,13 +139,56 @@
     .contact .intro { margin: auto; }
     .contact .button { margin-top: 25px; }
 
-    footer {
-      background: var(--navy);
-      color: #D8DCE5;
-      padding: 25px 0;
-      font-size: 13px;
-      text-align: center;
-    }
+footer {
+  background: var(--navy);
+  color: #D8DCE5;
+  padding: 45px 0 20px;
+  font-size: 13px;
+  text-align: left;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  padding-bottom: 30px;
+}
+
+.footer-content strong {
+  font-size: 22px;
+  color: #F5EFE6;
+  letter-spacing: 1px;
+}
+
+.footer-content p {
+  margin: 7px 0 0;
+  color: #D8DCE5;
+}
+
+.footer-links {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: #F5EFE6;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: #C8553D;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(245, 239, 230, 0.18);
+  padding-top: 18px;
+  text-align: center;
+  font-size: 12px;
+  color: #AEB6C5;
+}
 
     @media (max-width: 750px) {
       .nav-links { gap: 12px; font-size: 12px; }
@@ -318,6 +361,15 @@
   .hero {
   grid-template-columns: 1fr;
   gap: 35px;
+  .footer-content {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 25px;
+}
+
+.footer-links {
+  gap: 20px;
+}
 }
 
 .hero-image img {
@@ -624,12 +676,35 @@
 
 </main>
 
+
 <footer>
   <div class="container">
-    © 2026 Kalubii. No-Code Automation & AI Solutions.
-    <br>Simplify. Automate. Grow.
+    <div class="footer-content">
+      <div>
+        <strong>Kalubii</strong>
+        <p>No-Code Automation & AI Solutions</p>
+        <p>Simplify. Automate. Grow.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="mailto:nambinintsoa224@gmail.com">Email</a>
+
+        <a href="https://wa.me/261342709661"
+           target="_blank"
+           rel="noopener noreferrer">WhatsApp</a>
+
+        <a href="https://www.linkedin.com/in/nambinintsoa-randialison-a28257233/"
+           target="_blank"
+           rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 Kalubii. All rights reserved.
+    </div>
   </div>
 </footer>
+
 <div class="lightbox" id="lightbox">
   <button class="lightbox-close" id="lightboxClose" aria-label="Fermer">&times;</button>
   <button class="lightbox-prev" id="lightboxPrev" aria-label="Image précédente">&#10094;</button>
