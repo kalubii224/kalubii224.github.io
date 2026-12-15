@@ -42,7 +42,19 @@
       align-items: center;
       gap: 20px;
     }
-    .logo { font-size: 27px; font-weight: 800; letter-spacing: -1px; }
+    .logo {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.logo img {
+  display: block;
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
     .logo span { color: var(--terracotta); }
     .nav-links { display: flex; gap: 26px; font-size: 14px; }
     .nav-links a:hover { color: var(--terracotta); }
@@ -595,7 +607,9 @@ footer {
 <header>
   <div class="container">
     <nav>
-      <a class="logo" href="#">Kalu<span>bii.</span></a>
+      <a class="logo" href="#">
+  <img src="logo-kalubii.png" alt="Logo K" />
+      </a>
       <div class="nav-links">
         <a href="#about">About</a>
         <a href="#services">Services</a>
