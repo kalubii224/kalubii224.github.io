@@ -102,7 +102,24 @@ h1 span {
 }
 
 .section-title {
+  position: relative;
+  display: inline-block;
+  font-size: 36px;
+  margin: 12px 0 22px;
+  letter-spacing: -1px;
   color: #11152F;
+  padding-bottom: 12px;
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 65px;
+  height: 4px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #246BFD, #8B5CF6);
 }
 
 .item h3 {
