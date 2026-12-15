@@ -172,6 +172,105 @@
   }
 }
 
+  
+.project-folders {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 30px;
+  align-items: start;
+}
+
+.project-folder {
+  border: 1px solid rgba(31, 42, 68, 0.16);
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.project-folder summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 22px 16px;
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  background: #F5EFE6;
+  color: #1F2A44;
+  font-weight: 600;
+}
+
+.project-folder summary::-webkit-details-marker {
+  display: none;
+}
+
+.project-folder summary:hover {
+  background: #eee5d9;
+}
+
+.folder-icon {
+  font-size: 28px;
+}
+
+.project-folder summary small {
+  font-size: 12px;
+  font-weight: 400;
+  color: #687184;
+}
+
+.project-folder[open] {
+  grid-column: 1 / -1;
+}
+
+.project-folder[open] summary {
+  min-height: auto;
+  border-bottom: 1px solid rgba(31, 42, 68, 0.15);
+}
+
+.project-content {
+  padding: 22px;
+}
+
+.project-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.project-gallery figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.project-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(31, 42, 68, 0.15);
+  border-radius: 5px;
+}
+
+.project-gallery figcaption {
+  margin-top: 7px;
+  font-size: 12px;
+  color: #687184;
+}
+
+@media (max-width: 700px) {
+  .project-folders {
+    grid-template-columns: 1fr;
+  }
+
+  .project-gallery {
+    grid-template-columns: 1fr;
+  }
+}
+
+  
   </style>
 </head>
 <body>
@@ -260,110 +359,62 @@
       Practical automation workflows designed and tested with n8n.
     </p>
 
-    <div class="projects">
+    <div class="project-folders">
 
-      <!-- PROJECT 01 -->
-      <article class="item">
-        <div class="project-label">Project 01</div>
-        <h3>Customer Request Automation</h3>
-        <p>
-          Automates customer request collection, categorization and priority
-          assignment, stores information in Google Sheets and sends email notifications.
-        </p>
-
-        <div class="project-gallery">
-          <figure>
-            <img src="images/projet1_Workflow%20complet.JPG" alt="Complete customer request automation workflow in n8n">
-            <figcaption>Complete n8n workflow</figcaption>
-          </figure>
-          <figure>
-            <img src="images/projet1_La%20logique%20de%20traitement.JPG" alt="Request processing and classification logic">
-            <figcaption>Request processing logic</figcaption>
-          </figure>
-          <figure>
-            <img src="images/Le%20r%C3%A9sultat%20dans%20Google%20Sheets_.jpg" alt="Customer request recorded in Google Sheets">
-            <figcaption>Google Sheets tracking</figcaption>
-          </figure>
-          <figure>
-            <img src="images/Notification%20interne_.jpg" alt="Internal email notification">
-            <figcaption>Internal notification</figcaption>
-          </figure>
-          <figure>
-            <img src="images/Confirmation%20envoy%C3%A9e%20au%20prospect_.jpg" alt="Confirmation email sent to the prospect">
-            <figcaption>Prospect confirmation email</figcaption>
-          </figure>
+      <details class="project-folder">
+        <summary>
+          <span class="folder-icon">📁</span>
+          <span>Project 01</span>
+          <small>Customer Request Automation</small>
+        </summary>
+        <div class="project-content">
+          <p>Automates customer request collection, categorization, priority assignment and email notifications.</p>
+          <div class="project-gallery">
+            <figure><img src="images/projet1_Workflow%20complet.JPG" alt="Complete workflow"><figcaption>Complete n8n workflow</figcaption></figure>
+            <figure><img src="images/projet1_La%20logique%20de%20traitement.JPG" alt="Processing logic"><figcaption>Request processing logic</figcaption></figure>
+            <figure><img src="images/Le%20r%C3%A9sultat%20dans%20Google%20Sheets_.jpg" alt="Google Sheets result"><figcaption>Google Sheets tracking</figcaption></figure>
+            <figure><img src="images/Notification%20interne_.jpg" alt="Internal notification"><figcaption>Internal notification</figcaption></figure>
+            <figure><img src="images/Confirmation%20envoy%C3%A9e%20au%20prospect_.jpg" alt="Prospect confirmation"><figcaption>Prospect confirmation email</figcaption></figure>
+          </div>
         </div>
-      </article>
+      </details>
 
-      <!-- PROJECT 02 -->
-      <article class="item">
-        <div class="project-label">Project 02</div>
-        <h3>Automated Prospect Follow-ups</h3>
-        <p>
-          Automatically identifies prospects to follow up with, sends reminders
-          according to defined time intervals and updates tracking records.
-        </p>
-
-        <div class="project-gallery">
-          <figure>
-            <img src="images/projet2_Vue%20compl%C3%A8te%20du%20workflow%20de%20relance.JPG" alt="Complete automated prospect follow-up workflow">
-            <figcaption>Complete follow-up workflow</figcaption>
-          </figure>
-          <figure>
-            <img src="images/projet2_V%C3%A9rification%20du%20d%C3%A9lai%20de%202%20et%207%20jours.JPG" alt="Verification of the two and seven day follow-up delays">
-            <figcaption>Follow-up delay verification</figcaption>
-          </figure>
-          <figure>
-            <img src="images/projet2_v%C3%A9rification%20du%20nombre%20de%20relances.JPG" alt="Verification of the number of follow-ups">
-            <figcaption>Follow-up count verification</figcaption>
-          </figure>
-          <figure>
-            <img src="images/projet2_E-mail%20de%20premi%C3%A8re%20et%20deuxi%C3%A8me%20relance%20et%20mise%20%C3%A0%20jour%20du%20suivi.JPG" alt="First and second follow-up emails and tracking update">
-            <figcaption>Follow-up emails and tracking updates</figcaption>
-          </figure>
+      <details class="project-folder">
+        <summary>
+          <span class="folder-icon">📁</span>
+          <span>Project 02</span>
+          <small>Automated Prospect Follow-ups</small>
+        </summary>
+        <div class="project-content">
+          <p>Identifies prospects to follow up with, sends reminders according to defined time intervals and updates tracking records.</p>
+          <div class="project-gallery">
+            <figure><img src="images/projet2_Vue%20compl%C3%A8te%20du%20workflow%20de%20relance.JPG" alt="Complete follow-up workflow"><figcaption>Complete follow-up workflow</figcaption></figure>
+            <figure><img src="images/projet2_V%C3%A9rification%20du%20d%C3%A9lai%20de%202%20et%207%20jours.JPG" alt="Delay verification"><figcaption>Two and seven day delay verification</figcaption></figure>
+            <figure><img src="images/projet2_v%C3%A9rification%20du%20nombre%20de%20relances.JPG" alt="Follow-up count verification"><figcaption>Follow-up count verification</figcaption></figure>
+            <figure><img src="images/projet2_E-mail%20de%20premi%C3%A8re%20et%20deuxi%C3%A8me%20relance%20et%20mise%20%C3%A0%20jour%20du%20suivi.JPG" alt="Follow-up emails"><figcaption>Follow-up emails and tracking updates</figcaption></figure>
+          </div>
         </div>
-      </article>
+      </details>
 
-      <!-- PROJECT 03 -->
-      <article class="item">
-        <div class="project-label">Project 03</div>
-        <h3>AI Customer Assistant</h3>
-        <p>
-          Uses Gemini to classify and summarize customer requests, analyze
-          sentiment and draft responses, with human approval before sending.
-        </p>
-
-        <div class="project-gallery">
-          <figure>
-            <img src="images/projet3-workflow-complet.JPG" alt="Complete AI customer assistant workflow in n8n">
-            <figcaption>Complete AI workflow</figcaption>
-          </figure>
-          <figure>
-            <img src="images/projet3-formulaire.JPG" alt="Customer request submission form">
-            <figcaption>Customer request form</figcaption>
-          </figure>
-          <figure>
-            <img src="images/projet3-gemini.png.JPG" alt="Gemini AI processing customer requests">
-            <figcaption>AI analysis with Gemini</figcaption>
-          </figure>
-          <figure>
-            <img src="images/projet3-google-sheets.jpg" alt="AI analysis results stored in Google Sheets">
-            <figcaption>Results in Google Sheets</figcaption>
-          </figure>
-          <figure>
-            <img src="images/projet3-notification interne.JPG" alt="Internal notification for human review">
-            <figcaption>Internal review notification</figcaption>
-          </figure>
-          <figure>
-            <img src="images/projet3-validation.JPG" alt="Human validation or refusal step">
-            <figcaption>Human approval step</figcaption>
-          </figure>
-          <figure>
-            <img src="images/projet3-validation_avt_envoi.JPG" alt="Validation before sending the proposed response">
-            <figcaption>Final check before sending</figcaption>
-          </figure>
+      <details class="project-folder">
+        <summary>
+          <span class="folder-icon">📁</span>
+          <span>Project 03</span>
+          <small>AI Customer Assistant</small>
+        </summary>
+        <div class="project-content">
+          <p>Uses Gemini to classify and summarize requests, analyze sentiment and draft responses, with human approval before sending.</p>
+          <div class="project-gallery">
+            <figure><img src="images/projet3-workflow-complet.JPG" alt="Complete AI workflow"><figcaption>Complete AI workflow</figcaption></figure>
+            <figure><img src="images/projet3-formulaire.JPG" alt="Customer form"><figcaption>Customer request form</figcaption></figure>
+            <figure><img src="images/projet3-gemini.png.JPG" alt="Gemini AI processing"><figcaption>AI analysis with Gemini</figcaption></figure>
+            <figure><img src="images/projet3-google-sheets.jpg" alt="Google Sheets results"><figcaption>Google Sheets results</figcaption></figure>
+            <figure><img src="images/projet3-notification%20interne.JPG" alt="Internal notification"><figcaption>Internal review notification</figcaption></figure>
+            <figure><img src="images/projet3-validation.JPG" alt="Human validation"><figcaption>Human approval step</figcaption></figure>
+            <figure><img src="images/projet3-validation_avt_envoi.JPG" alt="Validation before sending"><figcaption>Final check before sending</figcaption></figure>
+          </div>
         </div>
-      </article>
+      </details>
 
     </div>
 
@@ -373,6 +424,22 @@
     </p>
   </div>
 </section>
+
+<script>
+  const folders = document.querySelectorAll('.project-folder');
+
+  folders.forEach(folder => {
+    folder.addEventListener('toggle', () => {
+      if (folder.open) {
+        folders.forEach(other => {
+          if (other !== folder) other.open = false;
+        });
+      }
+    });
+  });
+</script>
+
+
 
 
   <section id="contact" class="contact">
