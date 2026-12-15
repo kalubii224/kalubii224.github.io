@@ -270,7 +270,73 @@
   }
 }
 
-  
+  /* Image lightbox */
+.lightbox {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  background: rgba(10, 15, 25, 0.95);
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 5px;
+}
+
+.lightbox button {
+  position: absolute;
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 38px;
+  cursor: pointer;
+  padding: 10px;
+}
+
+.lightbox-close {
+  top: 15px;
+  right: 25px;
+}
+
+.lightbox-prev {
+  left: 15px;
+}
+
+.lightbox-next {
+  right: 15px;
+}
+
+.lightbox-counter {
+  position: absolute;
+  bottom: 15px;
+  color: white;
+  font-size: 14px;
+}
+
+.project-gallery img {
+  cursor: zoom-in;
+}
+
+@media (max-width: 700px) {
+  .lightbox {
+    padding: 10px;
+  }
+
+  .lightbox img {
+    max-width: 95%;
+    max-height: 75vh;
+  }
+}
   </style>
 </head>
 <body>
@@ -447,6 +513,71 @@
     <br>Simplify. Automate. Grow.
   </div>
 </footer>
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Fermer">&times;</button>
+  <button class="lightbox-prev" id="lightboxPrev" aria-label="Image précédente">&#10094;</button>
+  <img id="lightboxImage" src="" alt="Capture du projet">
+  <button class="lightbox-next" id="lightboxNext" aria-label="Image suivante">&#10095;</button>
+  <div class="lightbox-counter" id="lightboxCounter"></div>
+</div>
 
+  <script>
+document.addEventListener('DOMContentLoaded', () => {
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImage = document.getElementById('lightboxImage');
+  const counter = document.getElementById('lightboxCounter');
+
+  let images = [];
+  let currentIndex = 0;
+
+  function showImage(index) {
+    currentIndex = (index + images.length) % images.length;
+    lightboxImage.src = images[currentIndex].src;
+    lightboxImage.alt = images[currentIndex].alt;
+    counter.textContent = `${currentIndex + 1} / ${images.length}`;
+  }
+
+  document.querySelectorAll('.project-gallery').forEach(gallery => {
+    const galleryImages = Array.from(gallery.querySelectorAll('img'));
+
+    galleryImages.forEach((img, index) => {
+      img.addEventListener('click', () => {
+        images = galleryImages;
+        showImage(index);
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+  });
+
+  function closeLightbox() {
+    lightbox.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+
+  document.getElementById('lightboxPrev').addEventListener('click', () => {
+    showImage(currentIndex - 1);
+  });
+
+  document.getElementById('lightboxNext').addEventListener('click', () => {
+    showImage(currentIndex + 1);
+  });
+
+  lightbox.addEventListener('click', event => {
+    if (event.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener('keydown', event => {
+    if (!lightbox.classList.contains('active')) return;
+
+    if (event.key === 'Escape') closeLightbox();
+    if (event.key === 'ArrowLeft') showImage(currentIndex - 1);
+    if (event.key === 'ArrowRight') showImage(currentIndex + 1);
+  });
+});
+</script>
+  
 </body>
 </html>
