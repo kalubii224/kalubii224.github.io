@@ -41,7 +41,26 @@
     .nav-links { display: flex; gap: 26px; font-size: 14px; }
     .nav-links a:hover { color: var(--terracotta); }
 
-    .hero { padding: 105px 0 110px; }
+    .hero {
+  padding: 105px 0 110px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.hero-image {
+  display: flex;
+  justify-content: center;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 12px;
+}
     .eyebrow {
       color: var(--terracotta);
       font-size: 12px;
@@ -261,6 +280,14 @@
 }
 
 @media (max-width: 700px) {
+  .hero {
+  grid-template-columns: 1fr;
+  gap: 35px;
+}
+
+.hero-image img {
+  max-width: 280px;
+}
   .project-folders {
     grid-template-columns: 1fr;
   }
@@ -356,16 +383,25 @@
 </header>
 
 <main>
-  <section class="hero container">
+ <section class="hero container">
+  <div class="hero-text">
     <div class="eyebrow">No-Code Automation & AI Solutions</div>
+
     <h1>Less manual work.<br><span>More possibilities.</span></h1>
+
     <p>
       We help businesses simplify their daily operations through
       intelligent automation and practical AI solutions.
       Save time, improve workflows and focus on what matters.
     </p>
+
     <a class="button" href="#projects">Explore our projects</a>
-  </section>
+  </div>
+
+  <div class="hero-image">
+    <img src="images/me.jpeg" alt="Kalubii - No-Code Automation & AI Solutions">
+  </div>
+</section>
 
   <section id="about" class="about">
     <div class="container">
