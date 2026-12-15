@@ -137,6 +137,41 @@
       nav { align-items: flex-start; flex-direction: column; }
       .nav-links { flex-wrap: wrap; }
     }
+
+    
+.project-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.project-gallery figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.project-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(31, 42, 68, 0.15);
+  border-radius: 6px;
+}
+
+.project-gallery figcaption {
+  margin-top: 6px;
+  color: #687184;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .project-gallery {
+    grid-template-columns: 1fr;
+  }
+}
+
   </style>
 </head>
 <body>
