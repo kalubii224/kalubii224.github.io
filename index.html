@@ -202,31 +202,65 @@
 }
 
 .project-folder {
-  border: 1px solid rgba(31, 42, 68, 0.16);
-  border-radius: 8px;
+  border: 1px solid rgba(31, 42, 68, 0.14);
+  border-radius: 12px;
   background: #fff;
   overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-folder:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(31, 42, 68, 0.09);
 }
 
 .project-folder summary {
   list-style: none;
   cursor: pointer;
-  padding: 22px 16px;
-  min-height: 130px;
+  padding: 24px 20px;
+  min-height: 145px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
   background: #F5EFE6;
   color: #1F2A44;
   font-weight: 600;
+  position: relative;
+  transition: background 0.25s ease;
 }
 
 .project-folder summary::-webkit-details-marker {
   display: none;
 }
+    
+.project-folder summary::after {
+  content: "VIEW PROJECT  →";
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  color: #C8553D;
+  margin-top: 5px;
+}
+    
+.project-folder[open] summary::after {
+  content: "CLOSE PROJECT  ↑";
+}
 
+    .project-folder summary span:nth-child(2) {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: #C8553D;
+  text-transform: uppercase;
+}
+
+.project-folder summary small {
+  font-size: 17px;
+  color: #1F2A44;
+  font-weight: 600;
+}
+    
 .project-folder summary:hover {
   background: #eee5d9;
 }
